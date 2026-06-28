@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: single-agentic-rag
+    runtime: python
+    buildCommand: pip install uv && uv sync --no-dev
+    startCommand: uv run uvicorn main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: VECTOR_DB_BACKEND
+        sync: false
+      - key: PC_API_KEY
+        sync: false
+      - key: PINECONE_INDEX_NAME
+        sync: false
+      - key: EMBEDDING_DIMENSION
+        value: "1024"
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: QDRANT_COLLECTION_NAME
+        sync: false
+      - key: LANGSMITH_TRACING_V2
+        value: "true"
+      - key: LANGSMITH_API_KEY
+        sync: false
+      - key: LANGSMITH_PROJECT
+        value: single-agentic-rag
